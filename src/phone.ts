@@ -1,6 +1,6 @@
 /**
  * Brazilian phone numbers: validation, E.164 normalization and formatting.
- * @module brkit/phone
+ * @module brdata/phone
  */
 
 /** DDDs in use. */

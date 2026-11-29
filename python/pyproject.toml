@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "brkit"
+name = "brdata"
 version = "1.0.0"
 description = "Zero-dependency toolkit for Brazilian data: CPF, CNPJ, CEP, phone numbers, PIX BR Code, boleto and holidays."
 readme = "README.md"
@@ -20,12 +20,12 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://sabertechia.github.io/brkit/"
-Repository = "https://github.com/Sabertechia/brkit"
-Issues = "https://github.com/Sabertechia/brkit/issues"
+Homepage = "https://sabertechia.github.io/brdata/"
+Repository = "https://github.com/Sabertechia/brdata"
+Issues = "https://github.com/Sabertechia/brdata/issues"
 
 [tool.setuptools]
-packages = ["brkit"]
+packages = ["brdata"]
 
 [tool.setuptools.package-data]
-brkit = ["py.typed", "*.pyi"]
+brdata = ["py.typed", "*.pyi"]

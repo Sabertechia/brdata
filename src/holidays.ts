@@ -1,6 +1,6 @@
 /**
  * Brazilian national holidays, including the movable ones derived from Easter.
- * @module brkit/holidays
+ * @module brdata/holidays
  */
 
 const FIXED: ReadonlyArray<[number, number, string]> = [

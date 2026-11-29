@@ -1,6 +1,6 @@
 import pytest
 
-from brkit import boleto, cnpj, cpf, holidays, money, phone, pix
+from brdata import boleto, cnpj, cpf, holidays, money, phone, pix
 
 
 def test_cpf():

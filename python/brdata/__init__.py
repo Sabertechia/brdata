@@ -1,4 +1,4 @@
-"""brkit — utilitários zero-dependência para dados brasileiros."""
+"""brdata — utilitários zero-dependência para dados brasileiros."""
 
 from . import boleto, cep, cnpj, cpf, holidays, money, phone, pix
 

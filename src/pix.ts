@@ -3,7 +3,7 @@
  *
  * The payload follows the Banco Central do Brasil BR Code spec: TLV fields,
  * CRC16-CCITT (0x1021) checksum and an EMV merchant account template.
- * @module brkit/pix
+ * @module brdata/pix
  */
 
 export interface PixOptions {

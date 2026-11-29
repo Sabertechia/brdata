@@ -1,7 +1,7 @@
 /**
  * Boleto — conversion between the 44 digit barcode and the 47 digit
  * digitable line, with mod-11 check digit verification.
- * @module brkit/boleto
+ * @module brdata/boleto
  */
 
 const onlyDigits = (v: string) => String(v ?? '').replace(/\D/g, '');

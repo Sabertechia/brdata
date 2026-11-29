@@ -1,6 +1,6 @@
 /**
  * Brazilian money: parsing "R$ 1.234,56" style strings and formatting BRL.
- * @module brkit/money
+ * @module brdata/money
  */
 
 /** Parse a localized amount into a number. Accepts 1.234,56 and 1234.56. */

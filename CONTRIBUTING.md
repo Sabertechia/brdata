@@ -1,4 +1,4 @@
-# Contributing to brkit
+# Contributing to brdata
 
 Thanks for helping. This project exists so that nobody has to copy CPF/CNPJ/PIX snippets from Stack Overflow again.
 
@@ -19,7 +19,7 @@ Thanks for helping. This project exists so that nobody has to copy CPF/CNPJ/PIX 
 ## Adding a module
 
 Every module is `src/<name>.ts` + `test/<name>.test.js` + one line in `src/index.ts`.
-Mirror it in `python/brkit/<name>.py` with the same semantics.
+Mirror it in `python/brdata/<name>.py` with the same semantics.
 
 ## Checklist
 

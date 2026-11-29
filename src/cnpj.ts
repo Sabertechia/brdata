@@ -3,7 +3,7 @@
  *
  * Supports the classic 14 digit format and the alphanumeric CNPJ
  * (12 alphanumeric characters + 2 numeric check digits) used from 2026 on.
- * @module brkit/cnpj
+ * @module brdata/cnpj
  */
 
 const WEIGHTS_1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];

@@ -10,4 +10,4 @@ Mail <Mainoth@sabertechia.com.br> with the payload and the affected version. Do 
 
 ## Notes
 
-`brkit` does no I/O except `cep.lookup`, which calls ViaCEP over HTTPS. PIX payloads are strings; signing happens on the PSP side.
+`brdata` does no I/O except `cep.lookup`, which calls ViaCEP over HTTPS. PIX payloads are strings; signing happens on the PSP side.

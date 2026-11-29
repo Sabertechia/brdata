@@ -1,6 +1,6 @@
 /**
- * brkit — utilitários zero-dependência para dados brasileiros.
- * @module brkit
+ * brdata — utilitários zero-dependência para dados brasileiros.
+ * @module brdata
  */
 
 export * as cpf from './cpf.js';

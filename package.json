@@ -1,5 +1,5 @@
 {
-  "name": "brkit",
+  "name": "brdata",
   "version": "1.0.0",
   "description": "Toolkit zero-dependency para dados brasileiros: CPF, CNPJ, CEP, telefone, PIX (BR Code), boleto e feriados.",
   "keywords": [
@@ -20,11 +20,11 @@
   "author": "Herbert Blay Mainoth <Mainoth@sabertechia.com.br> (https://sabertechia.com.br)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Sabertechia/brkit.git"
+    "url": "git+https://github.com/Sabertechia/brdata.git"
   },
-  "homepage": "https://sabertechia.github.io/brkit/",
+  "homepage": "https://sabertechia.github.io/brdata/",
   "bugs": {
-    "url": "https://github.com/Sabertechia/brkit/issues"
+    "url": "https://github.com/Sabertechia/brdata/issues"
   },
   "type": "module",
   "main": "./dist/index.js",

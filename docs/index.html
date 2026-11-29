@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>brkit — documentação</title>
+<title>brdata — documentação</title>
 <meta name="description" content="Toolkit zero-dependência para CPF, CNPJ, CEP, telefone, PIX, boleto e feriados. TypeScript e Python.">
 <style>
   :root{
@@ -52,7 +52,7 @@
   <div class="logo">br<span>kit</span></div>
   <div class="badges">
     <span class="badge">MIT</span><span class="badge">zero deps</span><span class="badge">TypeScript + Python</span>
-    <a class="badge" href="https://github.com/Sabertechia/brkit">GitHub</a>
+    <a class="badge" href="https://github.com/Sabertechia/brdata">GitHub</a>
   </div>
 </header>
 <div class="wrap">
@@ -80,15 +80,15 @@
 
   <h2 id="instalacao">Instalação</h2>
 <pre><code><span class="c"># Node 18+</span>
-<span class="f">npm</span> install brkit
+<span class="f">npm</span> install brdata
 
 <span class="c"># Python 3.9+</span>
-<span class="f">pip</span> install brkit</code></pre>
+<span class="f">pip</span> install brdata</code></pre>
 
   <h2 id="porque">Por que existe</h2>
   <p>Toda empresa brasileira reescreve os mesmos primitivos: dígito de CPF, máscara de CEP, tabela de DDD, payload PIX, DV de boleto, lista de feriados. Copiado de uma resposta do Stack Overflow de 2017, errado nos casos de borda.</p>
   <table>
-    <tr><th></th><th>Copiar e colar</th><th>brkit</th></tr>
+    <tr><th></th><th>Copiar e colar</th><th>brdata</th></tr>
     <tr><td>CPF/CNPJ</td><td>quebra em dígitos repetidos</td><td>mod-11 validado, ambos formatos</td></tr>
     <tr><td>CNPJ alfanumérico</td><td>não existe</td><td><code>cnpj.isValid('12.ABC.345/01DE-35')</code></td></tr>
     <tr><td>PIX</td><td>string na mão, CRC quebrado</td><td>builder TLV + CRC16 + parser</td></tr>
@@ -97,7 +97,7 @@
   </table>
 
   <h2 id="cpf">cpf</h2>
-<pre><code><span class="k">import</span> { cpf } <span class="k">from</span> <span class="s">'brkit'</span>;
+<pre><code><span class="k">import</span> { cpf } <span class="k">from</span> <span class="s">'brdata'</span>;
 
 cpf.<span class="f">isValid</span>(<span class="s">'529.982.247-25'</span>);   <span class="c">// true</span>
 cpf.<span class="f">format</span>(<span class="s">'52998224725'</span>);       <span class="c">// '529.982.247-25'</span>
@@ -168,9 +168,9 @@ money.<span class="f">installments</span>(<span class="n">100</span>, <span clas
 
   <h2 id="contribuir">Contribuir</h2>
   <p>Cada módulo é um arquivo e um teste — um módulo novo é um diff de ~30 linhas. Issues marcadas com <code>good first issue</code> são o melhor ponto de entrada.</p>
-  <p><a href="https://github.com/Sabertechia/brkit/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> · <a href="https://github.com/Sabertechia/brkit/blob/main/CODE_OF_CONDUCT.md">Código de conduta</a></p>
+  <p><a href="https://github.com/Sabertechia/brdata/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> · <a href="https://github.com/Sabertechia/brdata/blob/main/CODE_OF_CONDUCT.md">Código de conduta</a></p>
 </main>
 </div>
-<footer>MIT © Herbert Blay Mainoth e contribuidores · <a href="https://github.com/Sabertechia/brkit">github.com/Sabertechia/brkit</a></footer>
+<footer>MIT © Herbert Blay Mainoth e contribuidores · <a href="https://github.com/Sabertechia/brdata">github.com/Sabertechia/brdata</a></footer>
 </body>
 </html>

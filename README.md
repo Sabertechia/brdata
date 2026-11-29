@@ -1,16 +1,16 @@
 <div align="center">
 
-# brkit
+# brdata
 
 **Zero-dependency toolkit for Brazilian data: CPF, CNPJ, CEP, phone numbers, PIX BR Code, boleto and holidays.**
 
-[![CI](https://github.com/Sabertechia/brkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Sabertechia/brkit/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/brkit.svg)](https://www.npmjs.com/package/brkit)
-[![PyPI](https://img.shields.io/pypi/v/brkit.svg)](https://pypi.org/project/brkit/)
+[![CI](https://github.com/Sabertechia/brdata/actions/workflows/ci.yml/badge.svg)](https://github.com/Sabertechia/brdata/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/brdata.svg)](https://www.npmjs.com/package/brdata)
+[![PyPI](https://img.shields.io/pypi/v/brdata.svg)](https://pypi.org/project/brdata/)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![node](https://img.shields.io/node/v/brkit.svg)](package.json)
+[![node](https://img.shields.io/node/v/brdata.svg)](package.json)
 
-[Documentation](https://sabertechia.github.io/brkit/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Documentation](https://sabertechia.github.io/brdata/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -18,21 +18,21 @@
 
 Every Brazilian product re-implements the same boring, error-prone primitives: CPF check digits, CNPJ validation, CEP masks, DDD tables, PIX payloads, boleto check digits, holiday calendars. Usually copied from a five-year-old Stack Overflow answer, usually wrong on the edge cases.
 
-`brkit` is that layer, done once, tested, typed, and free of dependencies — no `left-pad`, no `moment`, no runtime coupling. Ship the same behaviour on Node and Python.
+`brdata` is that layer, done once, tested, typed, and free of dependencies — no `left-pad`, no `moment`, no runtime coupling. Ship the same behaviour on Node and Python.
 
 ## Install
 
 ```bash
-npm install brkit
+npm install brdata
 # or
-pip install brkit
+pip install brdata
 ```
 
 Requires Node 18+ (uses the built-in `fetch`) or Python 3.9+.
 
 ## Why
 
-| | Copy & paste | `brkit` |
+| | Copy & paste | `brdata` |
 |---|---|---|
 | CPF/CNPJ check digits | wrong on repeated digits, no alphanumeric CNPJ | mod-11 verified, both formats |
 | Alphanumeric CNPJ (2026) | not supported anywhere | `cnpj.isValid('12.ABC.345/01DE-35')` |
@@ -46,7 +46,7 @@ Requires Node 18+ (uses the built-in `fetch`) or Python 3.9+.
 ### CPF
 
 ```ts
-import { cpf } from 'brkit';
+import { cpf } from 'brdata';
 
 cpf.isValid('529.982.247-25');   // true
 cpf.format('52998224725');       // '529.982.247-25'
@@ -56,7 +56,7 @@ cpf.generate();                  // '714.235.908-05'
 ### CNPJ (numeric and alphanumeric)
 
 ```ts
-import { cnpj } from 'brkit';
+import { cnpj } from 'brdata';
 
 cnpj.isValid('11.222.333/0001-81');  // true
 cnpj.isValid('12.ABC.345/01DE-35');  // true — alphanumeric CNPJ
@@ -66,7 +66,7 @@ cnpj.format('11222333000181');       // '11.222.333/0001-81'
 ### CEP
 
 ```ts
-import { cep } from 'brkit';
+import { cep } from 'brdata';
 
 cep.isValid('20040-020');            // true
 cep.format('20040020');              // '20040-020'
@@ -77,7 +77,7 @@ const address = await cep.lookup('01310-100');
 ### Phone numbers
 
 ```ts
-import { phone } from 'brkit';
+import { phone } from 'brdata';
 
 phone.isValid('(11) 98765-4321');   // true — checks the DDD table and the 9 prefix
 phone.toE164('(11) 98765-4321');    // '+5511987654321'
@@ -87,7 +87,7 @@ phone.kind('1134567890');           // 'landline'
 ### PIX (BR Code)
 
 ```ts
-import { pix } from 'brkit';
+import { pix } from 'brdata';
 
 const payload = pix.build({
   key: 'billing@example.com',
@@ -104,7 +104,7 @@ pix.parse(payload);    // { key, merchant, city, amount, txid }
 ### Boleto
 
 ```ts
-import { boleto } from 'brkit';
+import { boleto } from 'brdata';
 
 boleto.toDigitable(barcode44);   // 47 digit line with field check digits
 boleto.toBarcode(digitable47);   // back to the 44 digit barcode
@@ -114,7 +114,7 @@ boleto.isValidDigitable(line);   // verifies all four check digits
 ### Holidays
 
 ```ts
-import { holidays } from 'brkit';
+import { holidays } from 'brdata';
 
 holidays.isHoliday('2026-04-03');        // true — Sexta-feira Santa
 holidays.addBusinessDays('2026-04-02', 1); // '2026-04-06'
@@ -124,7 +124,7 @@ holidays.list(2026);                     // all national holidays, computed
 ### Money
 
 ```ts
-import { money } from 'brkit';
+import { money } from 'brdata';
 
 money.parse('R$ 1.234,56');   // 1234.56
 money.format(1234.56);        // 'R$ 1.234,56'
@@ -136,7 +136,7 @@ money.installments(100, 3);   // [33.34, 33.33, 33.33]
 The same API, snake_case:
 
 ```python
-from brkit import cpf, pix
+from brdata import cpf, pix
 
 cpf.is_valid("529.982.247-25")   # True
 pix.build(key="billing@example.com", merchant="ACME LTDA", city="SAO PAULO", amount=149.9)
@@ -158,7 +158,7 @@ Out of scope: HTTP clients, UI components, state management, anything that needs
 
 ## Contributing
 
-Good first issues are labelled [`good first issue`](https://github.com/Sabertechia/brkit/labels/good%20first%20issue). Each module is a single file plus a test file — a new module is a ~30 line diff. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
+Good first issues are labelled [`good first issue`](https://github.com/Sabertechia/brdata/labels/good%20first%20issue). Each module is a single file plus a test file — a new module is a ~30 line diff. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 
 ## License
 

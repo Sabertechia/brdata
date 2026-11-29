@@ -1,6 +1,6 @@
 /**
  * CEP — Código de Endereçamento Postal.
- * @module brkit/cep
+ * @module brdata/cep
  */
 
 export interface Address {

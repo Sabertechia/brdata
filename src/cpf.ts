@@ -2,7 +2,7 @@
  * CPF — Cadastro de Pessoas Físicas.
  *
  * Validation, formatting, normalization and generation. Zero dependencies.
- * @module brkit/cpf
+ * @module brdata/cpf
  */
 
 const DIGITS = /\D/g;
