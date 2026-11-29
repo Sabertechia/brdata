@@ -1,0 +1,55 @@
+{
+  "name": "brkit",
+  "version": "1.0.0",
+  "description": "Toolkit zero-dependency para dados brasileiros: CPF, CNPJ, CEP, telefone, PIX (BR Code), boleto e feriados.",
+  "keywords": [
+    "brasil",
+    "brazil",
+    "cpf",
+    "cnpj",
+    "cep",
+    "pix",
+    "boleto",
+    "telefone",
+    "feriados",
+    "validacao",
+    "brcode",
+    "emv"
+  ],
+  "license": "MIT",
+  "author": "Herbert Blay Mainoth <Mainoth@sabertechia.com.br> (https://sabertechia.com.br)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sabertechia/brkit.git"
+  },
+  "homepage": "https://brkit.sabertechia.com.br",
+  "bugs": {
+    "url": "https://github.com/Sabertechia/brkit/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/*.test.js\"",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

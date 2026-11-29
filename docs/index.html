@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>brkit — documentação</title>
+<meta name="description" content="Toolkit zero-dependência para CPF, CNPJ, CEP, telefone, PIX, boleto e feriados. TypeScript e Python.">
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12151a; --line:#222831; --fg:#e8eaed; --muted:#9aa4b2;
+    --accent:#22c55e; --accent-dim:#166534; --code:#0f1216; --warn:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(8px);z-index:9}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:20px}
+  .logo span{color:var(--accent)}
+  .badges{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+  .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1180px;margin:0 auto}
+  nav{border-right:1px solid var(--line);padding:22px 18px;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto}
+  nav h4{margin:18px 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  nav a{display:block;padding:5px 0;color:var(--fg);font-size:14px}
+  nav a:hover{color:var(--accent)}
+  main{padding:32px 28px 96px;min-width:0}
+  h1{font-size:36px;line-height:1.15;letter-spacing:-.03em;margin:0 0 10px}
+  h2{font-size:24px;margin:44px 0 12px;letter-spacing:-.02em;scroll-margin-top:70px}
+  h3{font-size:17px;margin:26px 0 8px}
+  p,li{color:#c9d1db}
+  .lead{font-size:18px;color:var(--muted);max-width:62ch}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+  p code,li code,td code{background:var(--code);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;position:relative}
+  pre code{color:#dbe4ee}
+  .k{color:#c792ea}.s{color:#a5d6a7}.c{color:#6b7684}.n{color:#ffd479}.f{color:#82aaff}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:var(--panel)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}
+  .card{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:14px}
+  .card b{display:block;margin-bottom:4px}
+  .card small{color:var(--muted)}
+  .note{border-left:3px solid var(--warn);background:#1b1608;padding:10px 14px;border-radius:6px;color:#f3e2b8;margin:18px 0;font-size:14px}
+  footer{border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:13px;text-align:center}
+  @media(max-width:820px){.wrap{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">br<span>kit</span></div>
+  <div class="badges">
+    <span class="badge">MIT</span><span class="badge">zero deps</span><span class="badge">TypeScript + Python</span>
+    <a class="badge" href="https://github.com/Sabertechia/brkit">GitHub</a>
+  </div>
+</header>
+<div class="wrap">
+<nav>
+  <h4>Começar</h4>
+  <a href="#instalacao">Instalação</a>
+  <a href="#porque">Por que existe</a>
+  <h4>Módulos</h4>
+  <a href="#cpf">cpf</a><a href="#cnpj">cnpj</a><a href="#cep">cep</a><a href="#phone">phone</a>
+  <a href="#pix">pix</a><a href="#boleto">boleto</a><a href="#holidays">holidays</a><a href="#money">money</a>
+  <h4>Projeto</h4>
+  <a href="#regras">Regras de design</a>
+  <a href="#contribuir">Contribuir</a>
+</nav>
+<main>
+  <h1>Dados brasileiros, resolvidos uma vez.</h1>
+  <p class="lead">CPF, CNPJ, CEP, telefone, PIX (BR Code), boleto, feriados e dinheiro — validados, tipados e sem dependência nenhuma. A mesma API em TypeScript e Python.</p>
+
+  <div class="grid">
+    <div class="card"><b>Zero dependências</b><small>Nada pra auditar, nada pra quebrar.</small></div>
+    <div class="card"><b>CNPJ alfanumérico</b><small>O formato novo de 2026 já suportado.</small></div>
+    <div class="card"><b>PIX de verdade</b><small>TLV EMV, CRC16-CCITT e parser.</small></div>
+    <div class="card"><b>Calendário calculado</b><small>Feriados móveis derivados da Páscoa.</small></div>
+  </div>
+
+  <h2 id="instalacao">Instalação</h2>
+<pre><code><span class="c"># Node 18+</span>
+<span class="f">npm</span> install brkit
+
+<span class="c"># Python 3.9+</span>
+<span class="f">pip</span> install brkit</code></pre>
+
+  <h2 id="porque">Por que existe</h2>
+  <p>Toda empresa brasileira reescreve os mesmos primitivos: dígito de CPF, máscara de CEP, tabela de DDD, payload PIX, DV de boleto, lista de feriados. Copiado de uma resposta do Stack Overflow de 2017, errado nos casos de borda.</p>
+  <table>
+    <tr><th></th><th>Copiar e colar</th><th>brkit</th></tr>
+    <tr><td>CPF/CNPJ</td><td>quebra em dígitos repetidos</td><td>mod-11 validado, ambos formatos</td></tr>
+    <tr><td>CNPJ alfanumérico</td><td>não existe</td><td><code>cnpj.isValid('12.ABC.345/01DE-35')</code></td></tr>
+    <tr><td>PIX</td><td>string na mão, CRC quebrado</td><td>builder TLV + CRC16 + parser</td></tr>
+    <tr><td>Boleto</td><td>DV que custa dinheiro</td><td>mod-11 em cada campo, ida e volta</td></tr>
+    <tr><td>Feriados</td><td>lista fixa que apodrece</td><td>calculado da Páscoa, todo ano</td></tr>
+  </table>
+
+  <h2 id="cpf">cpf</h2>
+<pre><code><span class="k">import</span> { cpf } <span class="k">from</span> <span class="s">'brkit'</span>;
+
+cpf.<span class="f">isValid</span>(<span class="s">'529.982.247-25'</span>);   <span class="c">// true</span>
+cpf.<span class="f">format</span>(<span class="s">'52998224725'</span>);       <span class="c">// '529.982.247-25'</span>
+cpf.<span class="f">generate</span>();                  <span class="c">// CPF válido aleatório</span></code></pre>
+  <h3>API</h3>
+  <table>
+    <tr><th>Função</th><th>Retorno</th></tr>
+    <tr><td><code>isValid(value)</code></td><td><code>boolean</code></td></tr>
+    <tr><td><code>format(value)</code></td><td><code>string</code> — lança em entrada inválida</td></tr>
+    <tr><td><code>formatSafe(value)</code></td><td><code>string</code> — devolve normalizado se inválido</td></tr>
+    <tr><td><code>normalize(value)</code></td><td><code>string</code> — só dígitos</td></tr>
+    <tr><td><code>generate(formatted?)</code></td><td><code>string</code></td></tr>
+  </table>
+
+  <h2 id="cnpj">cnpj</h2>
+  <p>Aceita o CNPJ clássico e o <b>alfanumérico</b> (12 caracteres alfanuméricos + 2 dígitos verificadores), em vigor a partir de 2026. Os valores das letras seguem <code>charCode - 48</code>, conforme a especificação da Receita.</p>
+<pre><code>cnpj.<span class="f">isValid</span>(<span class="s">'11.222.333/0001-81'</span>);  <span class="c">// true</span>
+cnpj.<span class="f">isValid</span>(<span class="s">'12.ABC.345/01DE-35'</span>);  <span class="c">// true</span>
+cnpj.<span class="f">format</span>(<span class="s">'11222333000181'</span>);       <span class="c">// '11.222.333/0001-81'</span></code></pre>
+
+  <h2 id="cep">cep</h2>
+<pre><code><span class="k">const</span> endereco = <span class="k">await</span> cep.<span class="f">lookup</span>(<span class="s">'01310-100'</span>);
+<span class="c">// { city: 'São Paulo', state: 'SP', street: 'Avenida Paulista', ... }</span></code></pre>
+  <div class="note"><code>lookup</code> consulta a API pública do ViaCEP e aceita <code>AbortSignal</code>. Nenhuma outra função toca a rede.</div>
+
+  <h2 id="phone">phone</h2>
+  <p>Valida a tabela real de DDDs e o prefixo 9 dos celulares, converte para E.164 e classifica a linha.</p>
+<pre><code>phone.<span class="f">isValid</span>(<span class="s">'(11) 98765-4321'</span>);   <span class="c">// true</span>
+phone.<span class="f">toE164</span>(<span class="s">'(11) 98765-4321'</span>);    <span class="c">// '+5511987654321'</span>
+phone.<span class="f">kind</span>(<span class="s">'1134567890'</span>);           <span class="c">// 'landline'</span></code></pre>
+
+  <h2 id="pix">pix</h2>
+  <p>Monta o BR Code (EMV QRCPS-MPM) com CRC16-CCITT, e lê de volta com verificação de checksum.</p>
+<pre><code><span class="k">const</span> payload = pix.<span class="f">build</span>({
+  key: <span class="s">'cobranca@exemplo.com'</span>,
+  merchant: <span class="s">'ACME LTDA'</span>,
+  city: <span class="s">'SAO PAULO'</span>,
+  amount: <span class="n">149.9</span>,
+  txid: <span class="s">'PEDIDO-42'</span>,
+});
+
+pix.<span class="f">isValid</span>(payload);  <span class="c">// true</span>
+pix.<span class="f">parse</span>(payload);    <span class="c">// { key, merchant, city, amount, txid }</span></code></pre>
+
+  <h2 id="boleto">boleto</h2>
+<pre><code>boleto.<span class="f">toDigitable</span>(barcode44);   <span class="c">// linha de 47 dígitos com os DVs</span>
+boleto.<span class="f">toBarcode</span>(linha47);      <span class="c">// volta pro código de barras</span>
+boleto.<span class="f">isValidDigitable</span>(linha); <span class="c">// confere os quatro DVs</span></code></pre>
+
+  <h2 id="holidays">holidays</h2>
+<pre><code>holidays.<span class="f">isHoliday</span>(<span class="s">'2026-04-03'</span>);          <span class="c">// true — Sexta-feira Santa</span>
+holidays.<span class="f">addBusinessDays</span>(<span class="s">'2026-04-02'</span>, <span class="n">1</span>); <span class="c">// '2026-04-06'</span>
+holidays.<span class="f">list</span>(<span class="n">2026</span>);                        <span class="c">// feriados nacionais do ano</span></code></pre>
+
+  <h2 id="money">money</h2>
+<pre><code>money.<span class="f">parse</span>(<span class="s">'R$ 1.234,56'</span>);  <span class="c">// 1234.56</span>
+money.<span class="f">format</span>(<span class="n">1234.56</span>);       <span class="c">// 'R$ 1.234,56'</span>
+money.<span class="f">installments</span>(<span class="n">100</span>, <span class="n">3</span>);    <span class="c">// [33.34, 33.33, 33.33]</span></code></pre>
+
+  <h2 id="regras">Regras de design</h2>
+  <ol>
+    <li><b>Zero dependências de runtime.</b></li>
+    <li><b>Validação não lança, formatação lança.</b> <code>isValid</code> devolve booleano; <code>format</code> explode em entrada ruim pra o bug aparecer cedo.</li>
+    <li><b>Normalize antes de comparar.</b> Máscara, espaço e DDI não mudam o resultado.</li>
+    <li><b>Rede só no <code>cep.lookup</code>.</b></li>
+    <li><b>Tudo tipado.</b> Tipos TypeScript e stubs <code>.pyi</code> acompanham o pacote.</li>
+  </ol>
+
+  <h2 id="contribuir">Contribuir</h2>
+  <p>Cada módulo é um arquivo e um teste — um módulo novo é um diff de ~30 linhas. Issues marcadas com <code>good first issue</code> são o melhor ponto de entrada.</p>
+  <p><a href="https://github.com/Sabertechia/brkit/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> · <a href="https://github.com/Sabertechia/brkit/blob/main/CODE_OF_CONDUCT.md">Código de conduta</a></p>
+</main>
+</div>
+<footer>MIT © Herbert Blay Mainoth e contribuidores · <a href="https://github.com/Sabertechia/brkit">github.com/Sabertechia/brkit</a></footer>
+</body>
+</html>
