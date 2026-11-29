@@ -10,7 +10,7 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![node](https://img.shields.io/node/v/brkit.svg)](package.json)
 
-[Documentation](https://brkit.sabertechia.com.br) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Documentation](https://sabertechia.github.io/brkit/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 </div>
 

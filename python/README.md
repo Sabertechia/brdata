@@ -13,4 +13,4 @@ holidays.is_holiday("2026-04-03")  # True
 money.format(1234.56)              # 'R$ 1.234,56'
 ```
 
-Full docs: <https://brkit.sabertechia.com.br>. License: MIT.
+Full docs: <https://sabertechia.github.io/brkit/>. License: MIT.

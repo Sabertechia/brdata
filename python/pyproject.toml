@@ -20,7 +20,7 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://brkit.sabertechia.com.br"
+Homepage = "https://sabertechia.github.io/brkit/"
 Repository = "https://github.com/Sabertechia/brkit"
 Issues = "https://github.com/Sabertechia/brkit/issues"
 
