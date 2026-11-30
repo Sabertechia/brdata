@@ -7,7 +7,7 @@ name = "brdata"
 version = "1.0.0"
 description = "Zero-dependency toolkit for Brazilian data: CPF, CNPJ, CEP, phone numbers, PIX BR Code, boleto and holidays."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Herbert Blay Mainoth", email = "Mainoth@sabertechia.com.br" }]
 keywords = ["brasil", "brazil", "cpf", "cnpj", "cep", "pix", "boleto", "telefone", "feriados"]

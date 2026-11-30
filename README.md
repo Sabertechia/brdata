@@ -5,7 +5,7 @@
 **Zero-dependency toolkit for Brazilian data: CPF, CNPJ, CEP, phone numbers, PIX BR Code, boleto and holidays.**
 
 [![CI](https://github.com/Sabertechia/brdata/actions/workflows/ci.yml/badge.svg)](https://github.com/Sabertechia/brdata/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/brdata.svg)](https://www.npmjs.com/package/brdata)
+[![npm](https://img.shields.io/npm/v/@sabertechia/brdata.svg)](https://www.npmjs.com/package/@sabertechia/brdata)
 [![PyPI](https://img.shields.io/pypi/v/brdata.svg)](https://pypi.org/project/brdata/)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![node](https://img.shields.io/node/v/brdata.svg)](package.json)
@@ -23,12 +23,12 @@ Every Brazilian product re-implements the same boring, error-prone primitives: C
 ## Install
 
 ```bash
-npm install brdata
+npm install @sabertechia/brdata
 # or
 pip install brdata
 ```
 
-Requires Node 18+ (uses the built-in `fetch`) or Python 3.9+.
+Requires Node 18+ (uses the built-in `fetch`) or Python 3.10+.
 
 ## Why
 
