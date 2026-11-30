@@ -29,7 +29,6 @@ jobs:
           mkdir -p /tmp/smoke && cd /tmp/smoke && npm init -y >/dev/null
           npm install brdata@latest --no-audit --no-fund
           node -e "const {cpf}=require('brdata'); if(!cpf.isValid('529.982.247-25')) process.exit(1)"
-        continue-on-error: ${{ matrix.node != 22 }}
 
   python:
     runs-on: ubuntu-latest
