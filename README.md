@@ -41,6 +41,19 @@ Requires Node 18+ (uses the built-in `fetch`) or Python 3.10+.
 | Holidays | hardcoded list that rots | computed from Easter, every year |
 | Bundle size | varies | zero dependencies |
 
+## Comparison with other libraries
+
+These are complementary libraries. The table compares the documented scope and direct required runtime dependencies of the listed releases, checked on 30 November 2026. Development dependencies and optional adapters or extras are not counted.
+
+| Library (version) | Language | Main scope | Required runtime dependencies | Alphanumeric CNPJ |
+|---|---|---|---:|---|
+| `brdata` (1.0.0) | TypeScript, Python | CPF, CNPJ, CEP, phone, PIX BR Code, boleto, holidays and money | 0 | Yes |
+| [cpf-cnpj-validator](https://www.npmjs.com/package/cpf-cnpj-validator/v/2.1.2) (2.1.2) | JavaScript / TypeScript | CPF and CNPJ validation and formatting; optional framework adapters | 0 (core) | Yes |
+| [brazilnum](https://pypi.org/project/brazilnum/0.10.0/) (0.10.0) | Python | CNPJ, CEI, CPF, PIS/PASEP, CEP and municipal identifiers | 0 | Yes |
+| [validate-docbr](https://pypi.org/project/validate-docbr/2.0.1/) (2.0.1) | Python | CPF, CNH, CNPJ, CNS, PIS, voter, vehicle and civil registration documents | 0 | Yes |
+
+The comparison is based on package metadata and published documentation, not independent benchmarks or compatibility testing of the other libraries. Choose a package according to the identifiers and language your application needs.
+
 ## Usage
 
 ### CPF
