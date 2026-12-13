@@ -8,7 +8,7 @@
 [![npm](https://img.shields.io/npm/v/@sabertechia/brdata.svg)](https://www.npmjs.com/package/@sabertechia/brdata)
 [![PyPI](https://img.shields.io/pypi/v/brdata.svg)](https://pypi.org/project/brdata/)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![node](https://img.shields.io/node/v/brdata.svg)](package.json)
+[![node](https://img.shields.io/node/v/@sabertechia/brdata.svg)](package.json)
 
 [Documentation](https://sabertechia.github.io/brdata/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
@@ -46,7 +46,7 @@ Requires Node 18+ (uses the built-in `fetch`) or Python 3.10+.
 ### CPF
 
 ```ts
-import { cpf } from 'brdata';
+import { cpf } from '@sabertechia/brdata';
 
 cpf.isValid('529.982.247-25');   // true
 cpf.format('52998224725');       // '529.982.247-25'
@@ -56,7 +56,7 @@ cpf.generate();                  // '714.235.908-05'
 ### CNPJ (numeric and alphanumeric)
 
 ```ts
-import { cnpj } from 'brdata';
+import { cnpj } from '@sabertechia/brdata';
 
 cnpj.isValid('11.222.333/0001-81');  // true
 cnpj.isValid('12.ABC.345/01DE-35');  // true — alphanumeric CNPJ
@@ -66,7 +66,7 @@ cnpj.format('11222333000181');       // '11.222.333/0001-81'
 ### CEP
 
 ```ts
-import { cep } from 'brdata';
+import { cep } from '@sabertechia/brdata';
 
 cep.isValid('20040-020');            // true
 cep.format('20040020');              // '20040-020'
@@ -77,7 +77,7 @@ const address = await cep.lookup('01310-100');
 ### Phone numbers
 
 ```ts
-import { phone } from 'brdata';
+import { phone } from '@sabertechia/brdata';
 
 phone.isValid('(11) 98765-4321');   // true — checks the DDD table and the 9 prefix
 phone.toE164('(11) 98765-4321');    // '+5511987654321'
@@ -87,7 +87,7 @@ phone.kind('1134567890');           // 'landline'
 ### PIX (BR Code)
 
 ```ts
-import { pix } from 'brdata';
+import { pix } from '@sabertechia/brdata';
 
 const payload = pix.build({
   key: 'billing@example.com',
@@ -104,7 +104,7 @@ pix.parse(payload);    // { key, merchant, city, amount, txid }
 ### Boleto
 
 ```ts
-import { boleto } from 'brdata';
+import { boleto } from '@sabertechia/brdata';
 
 boleto.toDigitable(barcode44);   // 47 digit line with field check digits
 boleto.toBarcode(digitable47);   // back to the 44 digit barcode
@@ -114,7 +114,7 @@ boleto.isValidDigitable(line);   // verifies all four check digits
 ### Holidays
 
 ```ts
-import { holidays } from 'brdata';
+import { holidays } from '@sabertechia/brdata';
 
 holidays.isHoliday('2026-04-03');        // true — Sexta-feira Santa
 holidays.addBusinessDays('2026-04-02', 1); // '2026-04-06'
@@ -124,7 +124,7 @@ holidays.list(2026);                     // all national holidays, computed
 ### Money
 
 ```ts
-import { money } from 'brdata';
+import { money } from '@sabertechia/brdata';
 
 money.parse('R$ 1.234,56');   // 1234.56
 money.format(1234.56);        // 'R$ 1.234,56'
@@ -163,3 +163,4 @@ Good first issues are labelled [`good first issue`](https://github.com/Sabertech
 ## License
 
 MIT © [Herbert Blay Mainoth](https://github.com/Sabertechia) and contributors.
+
